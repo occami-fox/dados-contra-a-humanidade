@@ -1,1 +1,144 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101820">
+
+    <title>Dados contra a Humanidade</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <header>
+        <small>SISTEMA DE OPERAÇÕES ESPECIAIS</small>
+        <h1>Dados contra a Humanidade</h1>
+        <p>Central de gerenciamento de agentes</p>
+    </header>
+
+    <main>
+
+        <section class="painel">
+            <h2>Meus agentes</h2>
+
+            <select id="personagens"></select>
+
+            <div class="linha">
+                <button onclick="criarPersonagem()">
+                    + Novo agente
+                </button>
+
+                <button class="perigo" onclick="excluirPersonagem()">
+                    Excluir
+                </button>
+            </div>
+        </section>
+
+        <section class="painel" id="ficha">
+
+            <h2>Identificação</h2>
+
+            <label>Nome do personagem</label>
+            <input id="nome" type="text">
+
+            <label>Origem</label>
+            <select id="origem">
+                <option>Humano</option>
+                <option>Mutante</option>
+                <option>Anômalo</option>
+                <option>Amaldiçoado</option>
+                <option>Extraterrestre</option>
+            </select>
+
+            <label>Profissão</label>
+            <select id="profissao">
+                <option>Especialista</option>
+                <option>Combatente</option>
+                <option>Infiltrador</option>
+            </select>
+
+            <label>Nível</label>
+            <input id="nivel" type="number" min="1" max="10">
+
+            <h2>Pontos de vida</h2>
+
+            <div class="contador">
+                <button onclick="alterarVida(-1)">−</button>
+                <strong id="vida"></strong>
+                <button onclick="alterarVida(1)">+</button>
+            </div>
+
+            <progress id="barraVida" value="2" max="2"></progress>
+
+            <h2>Atributos</h2>
+
+            <div id="atributos"></div>
+
+            <div id="resultado">
+                Nenhuma rolagem realizada.
+            </div>
+
+            <h2>Recursos</h2>
+
+            <label>Dinheiro</label>
+            <input id="dinheiro" type="number" min="0">
+
+            <label>Inventário</label>
+            <textarea id="inventario" rows="5"></textarea>
+
+            <h2>Habilidades</h2>
+
+            <label>Habilidades de origem</label>
+            <textarea id="habilidadesOrigem" rows="4"></textarea>
+
+            <label>Habilidades de profissão</label>
+            <textarea id="habilidadesProfissao" rows="4"></textarea>
+
+            <h2>Perfil do personagem</h2>
+
+            <label>Motivação</label>
+            <textarea id="motivacao"></textarea>
+
+            <label>Medo</label>
+            <textarea id="medo"></textarea>
+
+            <label>Fraqueza</label>
+            <textarea id="fraqueza"></textarea>
+
+            <label>Observações</label>
+            <textarea id="observacoes" rows="4"></textarea>
+
+            <p class="status">Salvamento automático ativado</p>
+
+        </section>
+
+        <section class="painel">
+            <h2>Backup</h2>
+
+            <button onclick="exportarFichas()">
+                Exportar fichas
+            </button>
+
+            <button onclick="document.getElementById('importacao').click()">
+                Importar fichas
+            </button>
+
+            <input id="importacao" type="file"
+                   accept=".json,application/json" hidden>
+        </section>
+
+    </main>
+
+    <footer>
+        Dados contra a Humanidade — Versão 0.1
+    </footer>
+
+    <script src="sistema.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
+
