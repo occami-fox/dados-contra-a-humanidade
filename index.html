@@ -3,7 +3,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101820">
 
     <title>Dados contra a Humanidade</title>
@@ -11,134 +11,459 @@
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
 </head>
+
 <body>
 
-    <header>
-        <small>SISTEMA DE OPERAÇÕES ESPECIAIS</small>
-        <h1>Dados contra a Humanidade</h1>
-        <p>Central de gerenciamento de agentes</p>
-    </header>
+<header>
+    <small>REDE DE OPERAÇÕES ESPECIAIS</small>
+    <h1>Dados contra a Humanidade</h1>
 
-    <main>
+    <nav>
+        <button data-page="home">Início</button>
+        <button data-page="agents">Agentes</button>
+        <button data-page="dice">Dados</button>
+        <button data-page="settings">Backup</button>
+    </nav>
+</header>
 
-        <section class="painel">
-            <h2>Meus agentes</h2>
+<main>
 
-            <select id="personagens"></select>
+    <!-- MENU PRINCIPAL -->
 
-            <div class="linha">
-                <button onclick="criarPersonagem()">
-                    + Novo agente
+    <section id="home" class="page">
+
+        <h2>Central de operações</h2>
+
+        <div class="menu">
+
+            <button data-page="agents">
+                Meus agentes
+                <small>Consultar e editar fichas</small>
+            </button>
+
+            <button id="newHome">
+                Novo agente
+                <small>Criar personagem</small>
+            </button>
+
+            <button data-page="dice">
+                Central de dados
+                <small>Realizar testes</small>
+            </button>
+
+            <button data-page="manual">
+                Manual
+                <small>Regras básicas</small>
+            </button>
+
+            <button data-page="settings">
+                Configurações
+                <small>Importar e exportar fichas</small>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- LISTA DE PERSONAGENS -->
+
+    <section id="agents" class="page" hidden>
+
+        <h2>Meus agentes</h2>
+
+        <button id="newAgent">+ Novo agente</button>
+
+        <div id="agentList"></div>
+
+    </section>
+
+
+    <!-- FICHA DO PERSONAGEM -->
+
+    <section id="sheet" class="page" hidden>
+
+        <button data-page="agents">
+            ← Meus agentes
+        </button>
+
+        <div class="panel identity">
+
+            <div id="portrait"></div>
+
+            <label class="button" for="photo">
+                Adicionar / trocar imagem
+            </label>
+
+            <input
+                id="photo"
+                type="file"
+                accept="image/*"
+                hidden
+            >
+
+            <button id="removePhoto">
+                Remover imagem
+            </button>
+
+            <h2 id="agentName"></h2>
+
+            <p id="agentMeta"></p>
+
+            <div class="counter">
+
+                <button
+                    id="hpMinus"
+                    aria-label="Perder um ponto de vida">
+                    −
                 </button>
 
-                <button class="perigo" onclick="excluirPersonagem()">
-                    Excluir
+                <strong id="hp"></strong>
+
+                <button
+                    id="hpPlus"
+                    aria-label="Recuperar um ponto de vida">
+                    +
                 </button>
-            </div>
-        </section>
 
-        <section class="painel" id="ficha">
-
-            <h2>Identificação</h2>
-
-            <label>Nome do personagem</label>
-            <input id="nome" type="text">
-
-            <label>Origem</label>
-            <select id="origem">
-                <option>Humano</option>
-                <option>Mutante</option>
-                <option>Anômalo</option>
-                <option>Amaldiçoado</option>
-                <option>Extraterrestre</option>
-            </select>
-
-            <label>Profissão</label>
-            <select id="profissao">
-                <option>Especialista</option>
-                <option>Combatente</option>
-                <option>Infiltrador</option>
-            </select>
-
-            <label>Nível</label>
-            <input id="nivel" type="number" min="1" max="10">
-
-            <h2>Pontos de vida</h2>
-
-            <div class="contador">
-                <button onclick="alterarVida(-1)">−</button>
-                <strong id="vida"></strong>
-                <button onclick="alterarVida(1)">+</button>
             </div>
 
-            <progress id="barraVida" value="2" max="2"></progress>
+            <progress id="hpBar"></progress>
 
-            <h2>Atributos</h2>
+        </div>
 
-            <div id="atributos"></div>
 
-            <div id="resultado">
-                Nenhuma rolagem realizada.
-            </div>
+        <!-- ABAS DA FICHA -->
 
-            <h2>Recursos</h2>
+        <nav id="tabs">
 
-            <label>Dinheiro</label>
-            <input id="dinheiro" type="number" min="0">
+            <button data-tab="identity">
+                Identificação
+            </button>
 
-            <label>Inventário</label>
-            <textarea id="inventario" rows="5"></textarea>
+            <button data-tab="stats">
+                Atributos
+            </button>
 
-            <h2>Habilidades</h2>
+            <button data-tab="skills">
+                Habilidades
+            </button>
 
-            <label>Habilidades de origem</label>
-            <textarea id="habilidadesOrigem" rows="4"></textarea>
+            <button data-tab="inventory">
+                Inventário
+            </button>
 
-            <label>Habilidades de profissão</label>
-            <textarea id="habilidadesProfissao" rows="4"></textarea>
+            <button data-tab="level">
+                Evolução
+            </button>
 
-            <h2>Perfil do personagem</h2>
+            <button data-tab="profile">
+                Perfil
+            </button>
 
-            <label>Motivação</label>
-            <textarea id="motivacao"></textarea>
+        </nav>
 
-            <label>Medo</label>
-            <textarea id="medo"></textarea>
 
-            <label>Fraqueza</label>
-            <textarea id="fraqueza"></textarea>
+        <!-- IDENTIFICAÇÃO -->
 
-            <label>Observações</label>
-            <textarea id="observacoes" rows="4"></textarea>
+        <div class="panel tab" id="tab-identity">
 
-            <p class="status">Salvamento automático ativado</p>
+            <label>
+                Nome
+                <input id="nome">
+            </label>
 
-        </section>
+            <label>
+                Origem
 
-        <section class="painel">
-            <h2>Backup</h2>
+                <select id="origem">
+                    <option>Humano</option>
+                    <option>Mutante</option>
+                    <option>Anômalo</option>
+                    <option>Amaldiçoado</option>
+                    <option>Extraterrestre</option>
+                </select>
 
-            <button onclick="exportarFichas()">
+            </label>
+
+            <label>
+                Profissão
+
+                <select id="profissao">
+                    <option>Especialista</option>
+                    <option>Combatente</option>
+                    <option>Infiltrador</option>
+                </select>
+
+            </label>
+
+            <button id="deleteAgent" class="danger">
+                Excluir agente
+            </button>
+
+        </div>
+
+
+        <!-- ATRIBUTOS -->
+
+        <div class="panel tab" id="tab-stats" hidden>
+
+            <div id="statsList"></div>
+
+            <output id="sheetRoll">
+                Nenhuma rolagem.
+            </output>
+
+        </div>
+
+
+        <!-- HABILIDADES -->
+
+        <div class="panel tab" id="tab-skills" hidden>
+
+            <label>
+                Habilidades de origem
+
+                <textarea id="habilidadesOrigem"></textarea>
+            </label>
+
+            <label>
+                Habilidades de profissão
+
+                <textarea id="habilidadesProfissao"></textarea>
+            </label>
+
+            <p class="muted">
+                Registro manual nesta versão.
+            </p>
+
+        </div>
+
+
+        <!-- INVENTÁRIO -->
+
+        <div class="panel tab" id="tab-inventory" hidden>
+
+            <label>
+                Dinheiro
+
+                <input
+                    id="dinheiro"
+                    type="number"
+                    min="0"
+                    step="any"
+                >
+            </label>
+
+            <label>
+                Inventário
+
+                <textarea id="inventario"></textarea>
+            </label>
+
+            <p class="muted">
+                Equipamentos com testes associados serão
+                integrados posteriormente.
+            </p>
+
+        </div>
+
+
+        <!-- PROGRESSÃO -->
+
+        <div class="panel tab" id="tab-level" hidden>
+
+            <h3 id="levelText"></h3>
+
+            <p>
+                Seleção automática de habilidades e evolução
+                serão implementadas na etapa de progressão.
+            </p>
+
+            <label>
+                Nível (ajuste provisório)
+
+                <input
+                    id="nivel"
+                    type="number"
+                    min="1"
+                    max="10"
+                >
+            </label>
+
+            <p class="muted">
+                A vida máxima é recalculada;
+                a vida atual não é restaurada automaticamente.
+            </p>
+
+        </div>
+
+
+        <!-- PERFIL -->
+
+        <div class="panel tab" id="tab-profile" hidden>
+
+            <label>
+                Motivação
+                <textarea id="motivacao"></textarea>
+            </label>
+
+            <label>
+                Medo
+                <textarea id="medo"></textarea>
+            </label>
+
+            <label>
+                Fraqueza
+                <textarea id="fraqueza"></textarea>
+            </label>
+
+            <label>
+                Observações
+                <textarea id="observacoes"></textarea>
+            </label>
+
+        </div>
+
+    </section>
+
+
+    <!-- CENTRAL DE DADOS -->
+
+    <section id="dice" class="page" hidden>
+
+        <h2>Central de dados</h2>
+
+        <div class="panel">
+
+            <label>
+                Quantidade de dados
+
+                <input
+                    id="diceCount"
+                    type="number"
+                    min="1"
+                    max="20"
+                    value="2"
+                >
+            </label>
+
+            <label>
+                Faces
+
+                <select id="diceSides">
+                    <option>4</option>
+                    <option selected>6</option>
+                    <option>8</option>
+                    <option>10</option>
+                    <option>12</option>
+                    <option>20</option>
+                    <option>100</option>
+                </select>
+
+            </label>
+
+            <label>
+                Modificador
+
+                <input
+                    id="diceMod"
+                    type="number"
+                    value="0"
+                >
+            </label>
+
+            <button id="rollDice">
+                Rolar dados
+            </button>
+
+            <output id="diceResult"></output>
+
+        </div>
+
+    </section>
+
+
+    <!-- MANUAL -->
+
+    <section id="manual" class="page" hidden>
+
+        <h2>Manual do agente</h2>
+
+        <div class="panel">
+
+            <p>
+                Físico: força e resistência.
+                Agilidade: reflexos e precisão.
+                Intelecto: investigação e raciocínio.
+                Presença: interação social.
+                Vontade: autocontrole.
+            </p>
+
+            <p>
+                Teste provisório: 2d6 + atributo.
+            </p>
+
+            <p>
+                Vida máxima base:
+                2 nos níveis 1–2,
+                4 nos níveis 3–4,
+                8 nos níveis 5–6,
+                16 nos níveis 7–8
+                e 32 nos níveis 9–10.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONFIGURAÇÕES -->
+
+    <section id="settings" class="page" hidden>
+
+        <h2>Configurações e backup</h2>
+
+        <div class="panel">
+
+            <p>
+                As fichas e imagens ficam neste navegador.
+                Exporte um backup antes de trocar de dispositivo
+                ou limpar os dados.
+            </p>
+
+            <button id="export">
                 Exportar fichas
             </button>
 
-            <button onclick="document.getElementById('importacao').click()">
+            <label class="button" for="import">
                 Importar fichas
-            </button>
+            </label>
 
-            <input id="importacao" type="file"
-                   accept=".json,application/json" hidden>
-        </section>
+            <input
+                id="import"
+                type="file"
+                accept=".json,application/json"
+                hidden
+            >
 
-    </main>
+        </div>
 
-    <footer>
-        Dados contra a Humanidade — Versão 0.1
-    </footer>
+    </section>
 
-    <script src="sistema.js"></script>
-    <script src="app.js"></script>
+</main>
+
+
+<footer>
+
+    <p id="status" role="status"></p>
+
+    Dados contra a Humanidade · versão 0.2
+
+</footer>
+
+<script src="sistema.js"></script>
+<script src="app.js"></script>
 
 </body>
 </html>
-
