@@ -28,7 +28,7 @@ SISTEMA.humanas = [
 ['influencia','Influência Coletiva','Carismático','livre','Uma rolagem de Presença pode afetar simultaneamente vários indivíduos presentes na cena.'],
 ['conviccao','Convicção Absoluta','Carismático','missão','Obtenha sucesso completo em uma rolagem de Presença. Os afetados mantêm a decisão até o fim da cena, salvo mudança significativa das circunstâncias. Não controla a vontade alheia.']
 ].map(([id,nome,grupo,limite,descricao])=>({id,nome,grupo,limite,descricao}));
-SISTEMA.bonusHumano=(a,k)=>{const h=a.humanoInicial;return Number(!!h&&({potencial:h.atributos||[],mente:['Intelecto','Vontade'],condicionamento:['Físico','Agilidade'],presenca:['Presença','Vontade']}[h.id]||[]).includes(k))};
+SISTEMA.bonusHumano=(a,k)=>humanList(a).reduce((sum,h)=>sum+Number(({potencial:h.atributos||[],mente:['Intelecto','Vontade'],condicionamento:['Físico','Agilidade'],presenca:['Presença','Vontade']}[h.id]||[]).includes(k)),0);
 SISTEMA.profissionais={
 Combatente:[
 ['instinto','Instinto de Sobrevivência','Agilidade','Quando surpreendido por ameaça física, faça uma rolagem de +Agilidade. 10+: evite a ameaça e realize imediatamente uma ação em resposta. 7–9: evite a ameaça, mas perca posição, deixe cair equipamento ou fique exposto a outro perigo. 6 ou menos: sofra as consequências.'],
