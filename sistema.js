@@ -9,3 +9,23 @@ SISTEMA.testeEquipamento=function(personagem,equipamento){const r=equipamento.ro
 SISTEMA.modificadoresIniciais=Object.freeze([-1,-1,0,1,2]);
 SISTEMA.validarAtributosIniciais=function(a){return this.atributos.every(k=>Number.isInteger(a[k]))&&this.atributos.map(k=>a[k]).sort((a,b)=>a-b).every((v,i)=>v===this.modificadoresIniciais[i])};
 SISTEMA.classificarTeste=function(total){return total>=10?'Sucesso completo':total>=7?'Sucesso parcial — com custo ou complicação':'Falha ou consequência negativa'};
+
+SISTEMA.humanas = [
+['segunda','Segunda Chance','Universal','cena','Após uma rolagem, role novamente os dois dados e escolha qual resultado manter.'],
+['instinto','Instinto de Sobrevivência','Universal','missão','Ao receber dano que reduziria sua vida a zero, permaneça com 1 PV.'],
+['potencial','Potencial Humano','Universal','passiva','Aumente permanentemente dois atributos diferentes em +1.'],
+['determinacao','Determinação Absoluta','Universal','missão','Elimine uma condição negativa física, psicológica ou sobrenatural. Não recupera PV.'],
+['destino','Contra o Destino','Universal','missão','Transforme uma de suas rolagens em sucesso completo, independentemente do resultado.'],
+['margem','Margem de Erro','Universal','cena','Ao obter sucesso parcial, realize a ação sem as consequências negativas da rolagem.'],
+['superacao','Superação','Universal','missão','Receba +3 nas rolagens de um atributo escolhido até o fim da cena.'],
+['mente','Mente Excepcional','Prodígio','passiva','Aumente permanentemente Intelecto e Vontade em +1.'],
+['compreensao','Compreensão Imediata','Prodígio','cena','Substitua o atributo exigido por Intelecto quando a ação puder ser realizada com conhecimento ou raciocínio.'],
+['genialidade','Genialidade','Prodígio','missão','Até o fim da cena, resultados inferiores a 10 nas rolagens de Intelecto são considerados 10.'],
+['condicionamento','Condicionamento Superior','Aprimorado','passiva','Aumente permanentemente Físico e Agilidade em +1.'],
+['constituicao','Constituição Excepcional','Aprimorado','passiva','Dobre permanentemente a vida máxima, acompanhando a progressão.'],
+['limite','Limite Humano','Aprimorado','cena','Ignore completamente o dano de uma única ação, inclusive após conhecer o valor do dano.'],
+['presenca','Presença Marcante','Carismático','passiva','Aumente permanentemente Presença e Vontade em +1.'],
+['influencia','Influência Coletiva','Carismático','livre','Uma rolagem de Presença pode afetar simultaneamente vários indivíduos presentes na cena.'],
+['conviccao','Convicção Absoluta','Carismático','missão','Obtenha sucesso completo em uma rolagem de Presença. Os afetados mantêm a decisão até o fim da cena, salvo mudança significativa das circunstâncias. Não controla a vontade alheia.']
+].map(([id,nome,grupo,limite,descricao])=>({id,nome,grupo,limite,descricao}));
+SISTEMA.bonusHumano=(a,k)=>{const h=a.humanoInicial;return Number(!!h&&({potencial:h.atributos||[],mente:['Intelecto','Vontade'],condicionamento:['Físico','Agilidade'],presenca:['Presença','Vontade']}[h.id]||[]).includes(k))};
